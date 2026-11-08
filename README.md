@@ -119,6 +119,41 @@ http://localhost:3000
 
 The application uses MySQL to store student information and administrator account details.
 
+## Application Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>1. Home Page</strong><br>
+      <img src="screenshots/01-home.png" width="100%" alt="StudentHub Home Page">
+    </td>
+    <td align="center">
+      <strong>2. Admin Login</strong><br>
+      <img src="screenshots/02-login.png" width="100%" alt="StudentHub Admin Login">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>3. Admin Dashboard</strong><br>
+      <img src="screenshots/03-dashboard.png" width="100%" alt="StudentHub Admin Dashboard">
+    </td>
+    <td align="center">
+      <strong>4. Student Management</strong><br>
+      <img src="screenshots/04-student-management.png" width="100%" alt="Student Management">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>5. Analytics Overview</strong><br>
+      <img src="screenshots/05-analytics.png" width="100%" alt="Analytics Overview">
+    </td>
+    <td align="center">
+      <strong>6. Analytics Details</strong><br>
+      <img src="screenshots/06-analytics-details.png" width="100%" alt="Analytics Details">
+    </td>
+  </tr>
+</table>
+
 ## Future Improvements
 
 - Role-based access control
