@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub — Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SIDEBAR OVERLAY (mobile backdrop)
+══════════════════════════════════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+<div class="db-shell">
+
+    <!-- ══════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════ -->
+    <aside class="db-sidebar" id="dbSidebar" aria-label="Dashboard navigation">
+
+        <!-- Brand -->
+        <a href="index.html" class="sidebar-brand" aria-label="StudentHub home">
+            <div class="brand-icon" aria-hidden="true">🎓</div>
+            <span class="brand-name">Student<span>Hub</span></span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+
+            <span class="nav-section-label">Main Menu</span>
+
+            <a href="#" class="nav-link active" data-section="overview">
+                <span class="nav-icon" aria-hidden="true">📊</span>
+                Overview
+            </a>
+
+            <a href="#" class="nav-link" data-section="students">
+                <span class="nav-icon" aria-hidden="true">👨‍🎓</span>
+                Student Management
+            </a>
+
+            <a href="analytics.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">📈</span>
+                Analytics
+            </a>
+
+            <div class="nav-divider" role="separator"></div>
+
+            <a href="index.html" class="nav-link nav-home">
+                <span class="nav-icon" aria-hidden="true">🏠</span>
+                Back to Home
+            </a>
+
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar-footer">
+            <p class="sidebar-footer-text">StudentHub &copy; 2026</p>
+        </div>
+
+    </aside>
+
+    <!-- ══════════════════════════════════════
+         MAIN BODY
+    ══════════════════════════════════════ -->
+    <div class="db-body">
+
+        <!-- ── Topbar ─────────────────────────── -->
+        <header class="db-topbar" role="banner">
+
+            <div class="topbar-left">
+                <!-- Hamburger (mobile) -->
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="false"
+                    aria-controls="dbSidebar"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="topbar-title" id="topbarTitle">Overview</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="topbar-badge">&#128274; Admin</span>
+                <div class="admin-profile">
+                    <div class="admin-avatar" aria-hidden="true">👤</div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminDisplayName">Administrator</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" style="
+                    background:#fee2e2; color:#991b1b;
+                    border:1px solid #fecaca; border-radius:7px;
+                    padding:7px 14px; font-size:12px; font-weight:600;
+                    font-family:inherit; cursor:pointer; white-space:nowrap;
+                " aria-label="Log out">&#128682; Logout</button>
+            </div>
+
+        </header>
+
+        <!-- ── Main Content ───────────────────── -->
+        <main class="db-main" id="dbMain">
+
+            <!-- ═══════════════════════════════════
+                 PANEL: Overview
+            ════════════════════════════════════ -->
+            <div data-panel="overview" class="panel-active">
+
+                <div class="page-header" id="section-overview">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Welcome back — here's a summary of your student data.</p>
+                    </div>
+                </div>
+
+                <!-- Stat Cards — IDs preserved exactly for script.js -->
+                <div class="dashboard-cards" aria-label="Dashboard statistics">
+
+                    <div class="card card-total">
+                        <div class="card-icon" aria-hidden="true">&#128101;</div>
+                        <div class="card-info">
+                            <span class="card-label">Total Students</span>
+                            <span class="card-value" id="statTotal">--</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-cse">
+                        <div class="card-icon" aria-hidden="true">&#128187;</div>
+                        <div class="card-info">
+                            <span class="card-label">CSE Students</span>
+                            <span class="card-value" id="statCSE">--</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-other">
+                        <div class="card-icon" aria-hidden="true">&#127979;</div>
+                        <div class="card-info">
+                            <span class="card-label">Other Departments</span>
+                            <span class="card-value" id="statOther">--</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-final">
+                        <div class="card-icon" aria-hidden="true">&#127891;</div>
+                        <div class="card-info">
+                            <span class="card-label">Final-Year Students</span>
+                            <span class="card-value" id="statFinal">--</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div><!-- /panel:overview -->
+
+            <!-- ═══════════════════════════════════
+                 PANEL: Student Management
+            ════════════════════════════════════ -->
+            <div data-panel="students">
+
+                <div class="page-header">
+                    <div>
+                        <h2>Student Management</h2>
+                        <p>Add, edit, search and delete student records.</p>
+                    </div>
+                </div>
+
+                <!-- Registration Form — class="student-form" kept for script.js edit-mode toggle -->
+                <section class="db-card student-form" id="section-students" aria-labelledby="formHeading">
+
+                    <h2 class="db-card-title" id="formHeading">
+                        <span aria-hidden="true">&#43;</span> Add New Student
+                    </h2>
+
+                    <!-- All input IDs preserved exactly for script.js -->
+                    <form id="studentForm" novalidate>
+                        <input type="text"   id="firstName"  placeholder="First Name"     required autocomplete="given-name">
+                        <input type="text"   id="lastName"   placeholder="Last Name"      required autocomplete="family-name">
+                        <input type="email"  id="email"      placeholder="Email Address"  required autocomplete="email">
+                        <input type="text"   id="phone"      placeholder="Phone Number"   required autocomplete="tel">
+                        <input type="text"   id="department" placeholder="Department"     required>
+                        <input type="number" id="year"       placeholder="Year (1–5)" min="1" max="5" required>
+                        <button type="submit" id="submitBtn">Add Student</button>
+                        <button type="button" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+                    </form>
+
+                </section>
+
+                <!-- Records Table — id="section-analytics" kept (used by old scroll-spy, harmless) -->
+                <section class="db-card student-list" id="section-analytics" aria-labelledby="recordsHeading">
+
+                    <h2 class="db-card-title" id="recordsHeading">
+                        <span aria-hidden="true">&#128203;</span> Student Records
+                    </h2>
+
+                    <!-- id="searchInput" preserved for script.js -->
+                    <div class="search-wrapper">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search by name, email or department…"
+                            autocomplete="off"
+                            aria-label="Search students"
+                        >
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Phone</th>
+                                <th scope="col">Department</th>
+                                <th scope="col">Year</th>
+                                <th scope="col">Actions</th>
+                            </tr>
+                        </thead>
+                        <!-- id="studentTable" preserved for script.js -->
+                        <tbody id="studentTable"></tbody>
+                    </table>
+
+                </section>
+
+            </div><!-- /panel:students -->
+
+        </main>
+    </div><!-- /.db-body -->
+</div><!-- /.db-shell -->
+
+<!-- ══════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════ -->
+
+<!-- Dashboard CRUD logic — untouched -->
+<script src="js/script.js"></script>
+
+<!-- Auth guard + logout — runs before sidebar script, no conflict with script.js -->
+<script>
+(function () {
+    // ── Session guard ──────────────────────────────────────────
+    // Check authentication status immediately. If not authenticated,
+    // redirect to login before any student data is fetched.
+    fetch('/api/auth/status', { method: 'GET', credentials: 'same-origin' })
+        .then(function (res) {
+            if (!res.ok) { window.location.replace('login.html'); return; }
+            return res.json();
+        })
+        .then(function (data) {
+            if (!data) return;
+            // Show the real username in the topbar
+            var nameEl = document.getElementById('adminDisplayName');
+            if (nameEl && data.username) { nameEl.textContent = data.username; }
+        })
+        .catch(function () { window.location.replace('login.html'); });
+
+    // ── Logout ─────────────────────────────────────────────────
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+            fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+                .finally(function () { window.location.replace('login.html'); });
+        });
+    }
+}());
+</script>
+
+<!-- Sidebar toggle + panel navigation -->
+<script>
+(function () {
+    /* ── Sidebar open / close (mobile) ───────────────────────── */
+    var toggle  = document.getElementById('sidebarToggle');
+    var sidebar = document.getElementById('dbSidebar');
+    var overlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+        sidebar.classList.add('open');
+        overlay.classList.add('visible');
+        toggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('visible');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+
+    toggle.addEventListener('click', function () {
+        sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+    });
+
+    overlay.addEventListener('click', closeSidebar);
+
+    /* ── Panel switching ─────────────────────────────────────── */
+    var SECTION_TITLES = {
+        overview: 'Overview',
+        students: 'Student Management'
+    };
+
+    var navLinks   = sidebar.querySelectorAll('.nav-link[data-section]');
+    var panels     = document.querySelectorAll('[data-panel]');
+    var topbarTitle = document.getElementById('topbarTitle');
+
+    function showPanel(sectionId) {
+        // 1. Toggle panel visibility
+        panels.forEach(function (p) {
+            var isTarget = p.dataset.panel === sectionId;
+            p.classList.toggle('panel-active', isTarget);
+        });
+
+        // 2. Highlight active nav link
+        navLinks.forEach(function (l) {
+            l.classList.toggle('active', l.dataset.section === sectionId);
+        });
+
+        // 3. Update topbar title
+        if (topbarTitle && SECTION_TITLES[sectionId]) {
+            topbarTitle.textContent = SECTION_TITLES[sectionId];
+        }
+
+        // 4. Scroll the main content area back to top
+        var main = document.getElementById('dbMain');
+        if (main) main.scrollTop = 0;
+
+        // 5. Close sidebar on mobile after navigation
+        if (window.innerWidth <= 768) closeSidebar();
+    }
+
+    // Wire every sidebar nav link that has data-section
+    navLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            showPanel(this.dataset.section);
+        });
+    });
+
+    // Show the default panel on load
+    showPanel('overview');
+}());
+</script>
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub — Smart Student Management</title>
+    <meta name="description" content="StudentHub is a professional student management platform for modern educational institutions.">
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════
+         NAVIGATION BAR
+    ══════════════════════════════════════════ -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+
+            <!-- Logo -->
+            <a href="index.html" class="navbar-logo" aria-label="StudentHub home">
+                <div class="logo-icon" aria-hidden="true">🎓</div>
+                <span class="logo-text">Student<span>Hub</span></span>
+            </a>
+
+            <!-- Nav Links -->
+            <ul class="navbar-links" id="navbarLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.html" class="btn-nav-login">Admin Login</a></li>
+            </ul>
+
+            <!-- Mobile hamburger -->
+            <button
+                class="navbar-toggle"
+                id="navbarToggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="navbarLinks"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════════
+         HERO SECTION
+    ══════════════════════════════════════════ -->
+    <section class="hero" id="home" aria-labelledby="heroHeading">
+        <div class="container">
+
+            <div class="hero-badge">✦ Professional Student Platform</div>
+
+            <h1 class="hero-heading" id="heroHeading">
+                Smart Student Management<br>
+                <span>Starts Here</span>
+            </h1>
+
+            <p class="hero-description">
+                StudentHub gives educational institutions a centralised platform to manage
+                student records, track academic progress, and streamline administrative
+                workflows — all in one secure place.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#features" class="btn-primary">Get Started</a>
+                <a href="login.html" class="btn-secondary">Admin Login</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         FEATURES SECTION
+    ══════════════════════════════════════════ -->
+    <section class="features" id="features" aria-labelledby="featuresHeading">
+        <div class="container">
+
+            <div class="section-header">
+                <span class="section-label">What We Offer</span>
+                <h2 class="section-title" id="featuresHeading">Everything You Need to Manage Students</h2>
+                <p class="section-subtitle">
+                    Powerful tools built for administrators, educators, and institution leaders.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <!-- Card 1 -->
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">👨‍🎓</div>
+                    <h3 class="feature-title">Student Management</h3>
+                    <p class="feature-description">
+                        Add, update, search, and remove student records with ease. Keep every
+                        profile accurate and up to date in seconds.
+                    </p>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">📊</div>
+                    <h3 class="feature-title">Academic Analytics</h3>
+                    <p class="feature-description">
+                        Gain real-time insights into department distributions, year-wise
+                        breakdowns, and student enrolment trends at a glance.
+                    </p>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🔒</div>
+                    <h3 class="feature-title">Secure Administration</h3>
+                    <p class="feature-description">
+                        Role-based access control and a protected admin dashboard ensure
+                        your institution's data stays safe and private.
+                    </p>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="feature-card">
+                    <div class="feature-icon" aria-hidden="true">🗂️</div>
+                    <h3 class="feature-title">Easy Record Management</h3>
+                    <p class="feature-description">
+                        Organise, filter, and retrieve student records effortlessly. A clean
+                        interface means less time searching and more time teaching.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         ABOUT SECTION
+    ══════════════════════════════════════════ -->
+    <section class="about" id="about" aria-labelledby="aboutHeading">
+        <div class="container">
+
+            <div class="about-content">
+                <div class="section-header">
+                    <span class="section-label">About StudentHub</span>
+                    <h2 class="section-title" id="aboutHeading">Built for Modern Educational Institutions</h2>
+                </div>
+                <p>
+                    StudentHub was designed to replace scattered spreadsheets and outdated
+                    systems with a unified, reliable platform. From small colleges to large
+                    universities, it adapts to any institution's needs.
+                </p>
+                <p>
+                    Our platform is built on a robust Node.js and MySQL backend, ensuring
+                    fast response times, data integrity, and rock-solid reliability — even
+                    as your student database grows.
+                </p>
+
+                <div class="about-stats">
+                    <div class="about-stat">
+                        <strong>100%</strong>
+                        <span>Data Accuracy</span>
+                    </div>
+                    <div class="about-stat">
+                        <strong>CRUD</strong>
+                        <span>Full Operations</span>
+                    </div>
+                    <div class="about-stat">
+                        <strong>Real-Time</strong>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-visual" aria-hidden="true">
+                <div class="about-visual-item">
+                    <span>🎓</span>
+                    <span>Manage Student Profiles</span>
+                </div>
+                <div class="about-visual-item">
+                    <span>📈</span>
+                    <span>Track Department Stats</span>
+                </div>
+                <div class="about-visual-item">
+                    <span>🔍</span>
+                    <span>Search &amp; Filter Records</span>
+                </div>
+                <div class="about-visual-item">
+                    <span>🛡️</span>
+                    <span>Secure Admin Access</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         CONTACT SECTION
+    ══════════════════════════════════════════ -->
+    <section class="contact" id="contact" aria-labelledby="contactHeading">
+        <div class="container">
+
+            <div class="contact-info">
+                <div class="section-header">
+                    <span class="section-label">Get In Touch</span>
+                    <h2 class="section-title" id="contactHeading">We're Here to Help</h2>
+                    <p class="section-subtitle" style="text-align:left; margin-left:0;">
+                        Have questions about StudentHub? Reach out and our team will get back to you.
+                    </p>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon" aria-hidden="true">📧</div>
+                    <div class="contact-detail-text">
+                        <strong>Email</strong>
+                        <span>vishalheartlin1805@gmail.com.io</span>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon" aria-hidden="true">📞</div>
+                    <div class="contact-detail-text">
+                        <strong>Phone</strong>
+                        <span>+91 6369301383</span>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon" aria-hidden="true">📍</div>
+                    <div class="contact-detail-text">
+                        <strong>Location</strong>
+                        <span>Trichy, Tamilnadu, India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <form class="contact-form" id="contactForm" novalidate>
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        placeholder="Your Name"
+                        required
+                        autocomplete="name"
+                        aria-label="Your name"
+                    >
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                        autocomplete="email"
+                        aria-label="Your email address"
+                    >
+                    <input
+                        type="text"
+                        id="contactSubject"
+                        name="subject"
+                        placeholder="Subject"
+                        required
+                        aria-label="Message subject"
+                    >
+                    <textarea
+                        id="contactMessage"
+                        name="message"
+                        placeholder="Your message..."
+                        required
+                        aria-label="Your message"
+                    ></textarea>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <a href="index.html" class="navbar-logo" aria-label="StudentHub home">
+                        <div class="logo-icon" aria-hidden="true">🎓</div>
+                        <span class="logo-text">Student<span>Hub</span></span>
+                    </a>
+                    <p>
+                        A professional student management platform designed for modern
+                        educational institutions. Simple, secure, and scalable.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Platform -->
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="dashboard.html">Admin Dashboard</a></li>
+                        <li><a href="#features">Student Records</a></li>
+                        <li><a href="#features">Analytics</a></li>
+                        <li><a href="#features">Record Management</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 StudentHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════════
+         SCRIPTS
+    ══════════════════════════════════════════ -->
+    <script>
+        // ── Mobile nav toggle ─────────────────────────────────
+        const toggle = document.getElementById('navbarToggle');
+        const navLinks = document.getElementById('navbarLinks');
+
+        toggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ── Contact form — basic client-side feedback ─────────
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name    = document.getElementById('contactName').value.trim();
+            const email   = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all fields before sending.');
+                return;
+            }
+
+            // Placeholder confirmation — replace with real API call when backend is ready
+            alert(`Thank you, ${name}! Your message has been received. We'll be in touch soon.`);
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

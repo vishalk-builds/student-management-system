@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub — Analytics</title>
+    <link rel="stylesheet" href="css/analytics.css">
+    <!-- Chart.js 4 via CDN — no installation required -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Sidebar overlay (mobile backdrop) -->
+<div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+<div class="db-shell">
+
+    <!-- ══════════════════════════════════════
+         SIDEBAR
+    ══════════════════════════════════════ -->
+    <aside class="db-sidebar" id="dbSidebar" aria-label="Dashboard navigation">
+
+        <a href="index.html" class="sidebar-brand" aria-label="StudentHub home">
+            <div class="brand-icon" aria-hidden="true">🎓</div>
+            <span class="brand-name">Student<span>Hub</span></span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+
+            <span class="nav-section-label">Main Menu</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">📊</span>
+                Overview
+            </a>
+
+            <a href="dashboard.html#section-students" class="nav-link">
+                <span class="nav-icon" aria-hidden="true">👨‍🎓</span>
+                Student Management
+            </a>
+
+            <a href="analytics.html" class="nav-link active">
+                <span class="nav-icon" aria-hidden="true">📈</span>
+                Analytics
+            </a>
+
+            <div class="nav-divider" role="separator"></div>
+
+            <a href="index.html" class="nav-link nav-home">
+                <span class="nav-icon" aria-hidden="true">🏠</span>
+                Back to Home
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p class="sidebar-footer-text">StudentHub &copy; 2026</p>
+        </div>
+
+    </aside>
+
+    <!-- ══════════════════════════════════════
+         MAIN BODY
+    ══════════════════════════════════════ -->
+    <div class="db-body">
+
+        <!-- Topbar -->
+        <header class="db-topbar" role="banner">
+            <div class="topbar-left">
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="false"
+                    aria-controls="dbSidebar"
+                >
+                    <span></span><span></span><span></span>
+                </button>
+                <span class="topbar-title">Analytics</span>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-badge">&#128274; Admin</span>
+                <div class="admin-profile">
+                    <div class="admin-avatar" aria-hidden="true">👤</div>
+                    <div class="admin-info">
+                        <span class="admin-name" id="adminDisplayName">Administrator</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" style="
+                    background:#fee2e2; color:#991b1b;
+                    border:1px solid #fecaca; border-radius:7px;
+                    padding:7px 14px; font-size:12px; font-weight:600;
+                    font-family:inherit; cursor:pointer; white-space:nowrap;
+                " aria-label="Log out">&#128682; Logout</button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="db-main">
+
+            <!-- Page header -->
+            <div class="page-header">
+                <div class="page-header-text">
+                    <h2>Analytics</h2>
+                    <p>Real-time distribution of students by department and year.</p>
+                </div>
+                <div class="page-header-meta">
+                    <span class="last-updated" id="lastUpdated"></span>
+                    <button class="btn-refresh" id="refreshBtn" aria-label="Refresh analytics data">
+                        &#8635; Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── Summary stat cards ────────────────── -->
+            <div class="analytics-cards" aria-label="Analytics summary">
+
+                <div class="an-card">
+                    <div class="an-card-icon an-icon-blue" aria-hidden="true">👥</div>
+                    <div class="an-card-info">
+                        <span class="an-card-label">Total Students</span>
+                        <span class="an-card-value" id="cardTotal">--</span>
+                        <span class="an-card-sub">Across all departments</span>
+                    </div>
+                </div>
+
+                <div class="an-card">
+                    <div class="an-card-icon an-icon-teal" aria-hidden="true">🏫</div>
+                    <div class="an-card-info">
+                        <span class="an-card-label">Departments</span>
+                        <span class="an-card-value" id="cardDepts">--</span>
+                        <span class="an-card-sub">Unique departments</span>
+                    </div>
+                </div>
+
+                <div class="an-card">
+                    <div class="an-card-icon an-icon-indigo" aria-hidden="true">🏆</div>
+                    <div class="an-card-info">
+                        <span class="an-card-label">Top Department</span>
+                        <span class="an-card-value" id="cardTopDept" style="font-size:18px; letter-spacing:0;">--</span>
+                        <span class="an-card-sub" id="cardTopDeptSub"></span>
+                    </div>
+                </div>
+
+                <div class="an-card">
+                    <div class="an-card-icon an-icon-dark" aria-hidden="true">📅</div>
+                    <div class="an-card-info">
+                        <span class="an-card-label">Largest Year</span>
+                        <span class="an-card-value" id="cardTopYear" style="font-size:20px; letter-spacing:0;">--</span>
+                        <span class="an-card-sub" id="cardTopYearSub"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ── Loading state ─────────────────────── -->
+            <div id="loadingState" class="db-card loading-state" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Loading analytics data…</p>
+            </div>
+
+            <!-- ── Error state ───────────────────────── -->
+            <div id="errorState" class="error-banner" role="alert" style="display:none;">
+                <div class="error-banner-icon" aria-hidden="true">⚠️</div>
+                <div class="error-banner-text">
+                    <h3>Could not load analytics</h3>
+                    <p class="error-msg">Unable to connect to the server. Make sure the backend is running on port 3000.</p>
+                </div>
+            </div>
+
+            <!-- ── Empty state ───────────────────────── -->
+            <div id="emptyState" class="db-card empty-state" style="display:none;">
+                <div class="empty-state-icon" aria-hidden="true">📭</div>
+                <h3>No student records yet</h3>
+                <p>Add students from the <a href="dashboard.html" style="color:var(--blue);">dashboard</a> to see analytics here.</p>
+            </div>
+
+            <!-- ══════════════════════════════════════
+                 CHARTS AREA (hidden until data loads)
+            ══════════════════════════════════════ -->
+            <div id="chartsArea" style="display:none; flex-direction:column; gap:24px;">
+
+                <!-- Row 1 — Department Distribution -->
+                <div class="chart-grid">
+
+                    <!-- Doughnut chart -->
+                    <div class="db-card chart-panel" aria-labelledby="deptChartTitle">
+                        <h3 class="db-card-title" id="deptChartTitle">
+                            <span aria-hidden="true">🍩</span> Department Distribution
+                        </h3>
+                        <div class="chart-wrap">
+                            <canvas id="deptChart" role="img" aria-label="Doughnut chart of students per department"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Department legend table -->
+                    <div class="db-card chart-panel" aria-labelledby="deptTableTitle">
+                        <h3 class="db-card-title" id="deptTableTitle">
+                            <span aria-hidden="true">📋</span> Department Breakdown
+                        </h3>
+                        <table class="legend-table" aria-label="Department breakdown table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Department</th>
+                                    <th scope="col" style="text-align:right;">Students</th>
+                                    <th scope="col">Share</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deptTableBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Row 2 — Year-wise Distribution -->
+                <div class="chart-grid">
+
+                    <!-- Bar chart -->
+                    <div class="db-card chart-panel" aria-labelledby="yearChartTitle">
+                        <h3 class="db-card-title" id="yearChartTitle">
+                            <span aria-hidden="true">📊</span> Year-wise Distribution
+                        </h3>
+                        <div class="chart-wrap">
+                            <canvas id="yearChart" role="img" aria-label="Bar chart of students per year"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Year summary table -->
+                    <div class="db-card chart-panel" aria-labelledby="yearTableTitle">
+                        <h3 class="db-card-title" id="yearTableTitle">
+                            <span aria-hidden="true">📋</span> Year Breakdown
+                        </h3>
+                        <table class="legend-table" aria-label="Year breakdown table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Year</th>
+                                    <th scope="col" style="text-align:right;">Students</th>
+                                    <th scope="col">Share</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearTableBody"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div><!-- /#chartsArea -->
+
+        </main>
+    </div><!-- /.db-body -->
+</div><!-- /.db-shell -->
+
+<script src="js/analytics.js"></script>
+
+<!-- Auth guard + logout -->
+<script>
+(function () {
+    fetch('/api/auth/status', { method: 'GET', credentials: 'same-origin' })
+        .then(function (res) {
+            if (!res.ok) { window.location.replace('login.html'); return; }
+            return res.json();
+        })
+        .then(function (data) {
+            if (!data) return;
+            var nameEl = document.getElementById('adminDisplayName');
+            if (nameEl && data.username) { nameEl.textContent = data.username; }
+        })
+        .catch(function () { window.location.replace('login.html'); });
+
+    var logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+            fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+                .finally(function () { window.location.replace('login.html'); });
+        });
+    }
+}());
+</script>
+</body>
+</html>
